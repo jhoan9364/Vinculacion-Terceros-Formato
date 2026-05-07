@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formato de Vinculación de Terceros</title>
+    <!-- Incluyendo Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Estilos generales para inputs dentro de la tabla */
+        input[type="text"], input[type="email"] {
+            background-color: transparent;
+            width: 100%;
+            outline: none;
+            font-family: inherit;
+        }
+        
+        /* Efecto focus sutil para la versión web */
+        input[type="text"]:focus, input[type="email"]:focus {
+            background-color: #f0fdf4; /* Verde muy claro para resaltar edición */
+        }
+
+        /* Checkboxes y Radios */
+        input[type="radio"], input[type="checkbox"] {
+            accent-color: #1f2937;
+            cursor: pointer;
+        }
+        
+        /* Estilos de impresión */
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background-color: #fff;
+            }
+            .container {
+                box-shadow: none;
+                margin: 0;
+                padding: 0.5rem;
+                max-width: 100%;
+                border: none;
+            }
+            /* Forzar la impresión de fondos de colores (los encabezados grises) */
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            input[type="text"]:focus, input[type="email"]:focus {
+                background-color: transparent;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans text-gray-900">
+
+    <!-- Contenedor principal -->
+    <div class="container mx-auto max-w-5xl bg-white shadow-lg rounded-lg my-8 p-8">
+        
+        <!-- Encabezado -->
+        <div class="grid grid-cols-3 gap-4 mb-4 items-center">
+            <!-- Logo -->
+            <div class="flex justify-start items-center">
+                <img src="https://i.postimg.cc/VNSN6KgD/LOGO-OK.png" alt="LOGO-OK" class="h-20">
+            </div>
+            
+            <!-- Título -->
+            <div class="text-center">
+                <h1 class="text-xl font-bold text-gray-800">FORMATO DE VINCULACIÓN DE TERCEROS</h1>
+            </div>
+            
+            <!-- Metadata -->
+            <div class="text-xs text-gray-700 border border-gray-300 p-2 rounded">
+                <p><strong>CÓDIGO:</strong> F-GA-020</p>
+                <p><strong>FECHA DE VIGENCIA:</strong> ABRIL-2026</p>
+                <p><strong>VERSIÓN:</strong> 1</p>
+            </div>
+        </div>
+
+        <!-- INICIO DEL NUEVO FORMULARIO (Diseño tipo tabla) -->
+        <div class="border-2 border-gray-800 text-[11px] mb-4">
+            
+            <!-- Fila 1 -->
+            <div class="flex border-b border-gray-800">
+                <div class="w-5/12 border-r border-gray-800 flex flex-col">
+                    <div class="text-center font-bold bg-gray-200 border-b border-gray-800 p-1">Nombre o Razón Social</div>
+                    <div class="p-1 flex-grow"><input type="text"></div>
+                </div>
+                <div class="w-2/12 border-r border-gray-800 flex flex-col">
+                    <div class="text-center font-bold bg-gray-200 border-b border-gray-800 p-1">Tipo de Persona</div>
+                    <div class="p-1 flex justify-center items-center gap-2 flex-grow">
+                        <label class="flex items-center gap-1">Natural <input type="radio" name="tipo_persona" class="appearance-none h-3 w-3 border border-gray-800 rounded-[2px] checked:bg-gray-800 cursor-pointer"></label>
+                        <label class="flex items-center gap-1">Jurídica <input type="radio" name="tipo_persona" class="appearance-none h-3 w-3 border border-gray-800 rounded-[2px] checked:bg-gray-800 cursor-pointer"></label>
+                    </div>
+                </div>
+                <div class="w-5/12 flex flex-col">
+                    <div class="text-center font-bold bg-gray-200 border-b border-gray-800 p-1">Tipo de Documento de Identidad</div>
+                    <div class="p-1 flex-grow flex flex-col justify-center">
+                        <div class="flex justify-around items-center mb-1">
+                            <label class="flex items-center gap-1">Nit <input type="radio" name="tipo_documento" class="appearance-none h-3 w-3 border border-gray-800 rounded-[2px] checked:bg-gray-800 cursor-pointer"></label>
+                            <label class="flex items-center gap-1">C.C <input type="radio" name="tipo_documento" class="appearance-none h-3 w-3 border border-gray-800 rounded-[2px] checked:bg-gray-800 cursor-pointer"></label>
+                            <label class="flex items-center gap-1">C.E <input type="radio" name="tipo_documento" class="appearance-none h-3 w-3 border border-gray-800 rounded-[2px] checked:bg-gray-800 cursor-pointer"></label>
+                            <label class="flex items-center gap-1">Otro <input type="radio" name="tipo_documento" class="appearance-none h-3 w-3 border border-gray-800 rounded-[2px] checked:bg-gray-800 cursor-pointer"></label>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <span class="whitespace-nowrap font-semibold">No. De Documento:</span>
+                            <input type="text" class="border-b border-gray-400">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fila 2 -->
+            <div class="flex border-b border-gray-800">
+                <div class="w-1/2 border-r border-gray-800 p-1 flex items-center gap-1">
+                    <span class="whitespace-nowrap font-semibold">Correo electronico:</span>
+                    <input type="email">
+                </div>
+                <div class="w-1/2 p-1 flex items-center gap-1">
+                    <span class="whitespace-nowrap font-semibold">Correo electronico facturacion:</span>
+                    <input type="email">
+                </div>
+            </div>
+
+            <!-- Fila 3 -->
+            <div class="flex border-b border-gray-800">
+                <div class="w-1/2 border-r border-gray-800 p-1 flex items-center gap-1">
+                    <span class="whitespace-nowrap font-semibold">Dirección:</span>
+                    <input type="text">
+                </div>
+                <div class="w-1/4 border-r border-gray-800 p-1 flex items-center gap-1">
+                    <span class="whitespace-nowrap font-semibold">Ciudad :</span>
+                    <input type="text">
+                </div>
+                <div class="w-1/4 p-1 flex items-center gap-1">
+                    <span class="whitespace-nowrap font-semibold">Departamento:</span>
+                    <input type="text">
+                </div>
+            </div>
+
+            <!-- Fila 4 -->
+            <div class="flex border-b border-gray-800">
+                <div class="w-1/2 border-r border-gray-800 p-1 flex items-center gap-1">
+                    <span class="whitespace-nowrap font-semibold">Teléfono:</span>
+                    <input type="text">
+                </div>
+                <div class="w-1/2 p-1 flex items-center gap-1">
+                    <span class="whitespace-nowrap font-semibold">Celular :</span>
+                    <input type="text">
+                </div>
+            </div>
+
+            <!-- Fila 5 -->
+            <div class="flex border-b border-gray-800">
+                <div class="w-1/2 border-r border-gray-800 p-1 flex items-center gap-4">
+                    <span class="whitespace-nowrap font-semibold">Tipo de Vinculación :</span>
+                    <label class="flex items-center gap-1">Deudor <input type="radio" name="tipo_vinculacion" class="appearance-none h-3 w-3 border border-gray-800 rounded-[2px] checked:bg-gray-800 cursor-pointer"></label>
+                    <label class="flex items-center gap-1">Codeudor <input type="radio" name="tipo_vinculacion" class="appearance-none h-3 w-3 border border-gray-800 rounded-[2px] checked:bg-gray-800 cursor-pointer"></label>
+                </div>
+                <div class="w-1/2 p-1 flex items-center gap-1">
+                    <span class="whitespace-nowrap font-semibold">Valor de Ingresos:</span>
+                    <input type="text">
+                </div>
+            </div>
+
+            <!-- Fila 6 -->
+            <div class="flex border-b border-gray-800 p-1 items-center gap-1">
+                <span class="whitespace-nowrap font-semibold">Nombre de actividad económica y/o sector:</span>
+                <input type="text">
+            </div>
+
+            <!-- SECCIÓN 2: REPRESENTANTE LEGAL -->
+            <div class="bg-gray-300 font-bold text-center border-b border-gray-800 p-1">
+                2. INFORMACIÓN REPRESENTANTE LEGAL - Para personas Juridicas
+            </div>
+
+            <!-- Fila 7 -->
+            <div class="flex border-b border-gray-800">
+                <div class="w-1/2 border-r border-gray-800 flex flex-col">
+                    <div class="text-center font-bold bg-gray-200 border-b border-gray-800 p-1">Nombre Completo:</div>
+                    <div class="p-1 flex-grow"><input type="text" class="h-full"></div>
+                </div>
+                <div class="w-1/2 flex flex-col">
+                    <div class="text-center font-bold bg-gray-200 border-b border-gray-800 p-1">Tipo de Documento de Identidad</div>
+                    <div class="p-1 flex justify-center items-center gap-6 flex-grow">
+                        <label class="flex items-center gap-1">C.C <input type="radio" name="rep_tipo_doc" class="appearance-none h-3 w-3 border border-gray-800 rounded-[2px] checked:bg-gray-800 cursor-pointer"></label>
+                        <label class="flex items-center gap-1">C.E <input type="radio" name="rep_tipo_doc" class="appearance-none h-3 w-3 border border-gray-800 rounded-[2px] checked:bg-gray-800 cursor-pointer"></label>
+                        <label class="flex items-center gap-1">Otro <input type="radio" name="rep_tipo_doc" class="appearance-none h-3 w-3 border border-gray-800 rounded-[2px] checked:bg-gray-800 cursor-pointer"></label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fila 8 -->
+            <div class="flex border-b border-gray-800">
+                <div class="w-1/2 border-r border-gray-800 p-1 flex items-center gap-1">
+                    <span class="whitespace-nowrap font-semibold">Correo Electrónico:</span>
+                    <input type="email">
+                </div>
+                <div class="w-1/2 p-1 flex items-center gap-1">
+                    <span class="whitespace-nowrap font-semibold">No. De Documento:</span>
+                    <input type="text" class="border-b border-gray-400">
+                </div>
+            </div>
+
+            <!-- SECCIÓN 4: TRIBUTARIA -->
+            <div class="bg-gray-300 font-bold text-center border-b border-gray-800 p-1">
+                4. INFORMACIÓN TRIBUTARIA
+            </div>
+
+            <!-- Fila 9 -->
+            <div class="flex border-b border-gray-800">
+                <!-- Columna 1 -->
+                <div class="w-1/4 border-r border-gray-800 p-2 flex flex-col justify-center items-center">
+                    <span class="text-center mb-1">Agente de retención por IVA:</span>
+                    <div class="flex gap-4">
+                        <label class="flex items-center gap-1">SI <input type="radio" name="iva_agente" class="appearance-none h-3 w-3 border border-gray-800 rounded-[2px] checked:bg-gray-800 cursor-pointer"></label>
+                        <label class="flex items-center gap-1">NO <input type="radio" name="iva_agente" class="appearance-none h-3 w-3 border border-gray-800 rounded-[2px] checked:bg-gray-800 cursor-pointer"></label>
+                    </div>
+                </div>
+                <!-- Columna 2 -->
+                <div class="w-1/4 border-r border-gray-800 p-2 flex flex-col justify-center items-center text-center">
+                    <span class="mb-1 leading-tight">Si es agente de retención por IVA por favor, indicar si practica este tipo de retención en todos los servicios sin tener en cuenta la base:</span>
+                    <div class="flex gap-4">
+                        <label class="flex items-center gap-1">SI <input type="radio" name="iva_servicios" class="appearance-none h-3 w-3 border border-gray-800 rounded-[2px] checked:bg-gray-800 cursor-pointer"></label>
+                        <label class="flex items-center gap-1">NO <input type="radio" name="iva_servicios" class="appearance-none h-3 w-3 border border-gray-800 rounded-[2px] checked:bg-gray-800 cursor-pointer"></label>
+                    </div>
+                </div>
+                <!-- Columna 3 -->
+                <div class="w-2/4 p-0 flex flex-col">
+                    <div class="text-center p-1 leading-tight border-b border-gray-800 pb-2">
+                        <span>Agente de retención del impuesto de industria y comercio, avisos y tableros:</span>
+                        <div class="flex gap-4 justify-center mt-1">
+                            <label class="flex items-center gap-1">SI <input type="radio" name="ica_agente" class="appearance-none h-3 w-3 border border-gray-800 rounded-[2px] checked:bg-gray-800 cursor-pointer"></label>
+                            <label class="flex items-center gap-1">NO <input type="radio" name="ica_agente" class="appearance-none h-3 w-3 border border-gray-800 rounded-[2px] checked:bg-gray-800 cursor-pointer"></label>
+                        </div>
+                    </div>
+                    <div class="p-1 leading-tight flex-grow flex flex-col justify-center">
+                        <span class="mb-1">Si su respuesta es afirmativa, por favor indicar:</span>
+                        <div class="flex items-center gap-1">
+                            <span>a) Ciudad(es) donde practica retención de Industria y Comercio :</span>
+                            <input type="text" class="border-b border-gray-400 flex-grow">
+                        </div>
+                        <div class="flex items-center gap-1 mt-1">
+                            <span>b) Tarifa(s) que aplica para la retención de Industria y Comercio :</span>
+                            <input type="text" class="border-b border-gray-400 flex-grow">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fila 11 -->
+            <div class="flex border-b border-gray-800 p-2 items-center justify-between">
+                <span>Si es agente de retención por ICA, por favor, indicar si practica este tipo de retención a todos los servicios sin tener en cuenta la base:</span>
+                <div class="flex gap-4 flex-shrink-0">
+                    <label class="flex items-center gap-1">SI <input type="radio" name="ica_servicios" class="appearance-none h-3 w-3 border border-gray-800 rounded-[2px] checked:bg-gray-800 cursor-pointer"></label>
+                    <label class="flex items-center gap-1">NO <input type="radio" name="ica_servicios" class="appearance-none h-3 w-3 border border-gray-800 rounded-[2px] checked:bg-gray-800 cursor-pointer"></label>
+                </div>
+            </div>
+
+            <!-- Fila 13 -->
+            <div class="flex">
+                <div class="w-1/3 border-r border-gray-800 p-2 flex flex-col justify-center items-center">
+                    <span class="text-center mb-1">Agente de retención por Renta:</span>
+                    <div class="flex gap-4">
+                        <label class="flex items-center gap-1">SI <input type="radio" name="renta_agente" class="appearance-none h-3 w-3 border border-gray-800 rounded-[2px] checked:bg-gray-800 cursor-pointer"></label>
+                        <label class="flex items-center gap-1">NO <input type="radio" name="renta_agente" class="appearance-none h-3 w-3 border border-gray-800 rounded-[2px] checked:bg-gray-800 cursor-pointer"></label>
+                    </div>
+                </div>
+                <div class="w-1/3 border-r border-gray-800 p-2 flex flex-col justify-center items-center text-center">
+                    <span class="mb-1 leading-tight">Si es agente de retención por Renta, por favor, indicar si practica este tipo de retención a todos los servicios sin tener en cuenta la base:</span>
+                    <div class="flex gap-4">
+                        <label class="flex items-center gap-1">SI <input type="radio" name="renta_servicios" class="appearance-none h-3 w-3 border border-gray-800 rounded-[2px] checked:bg-gray-800 cursor-pointer"></label>
+                        <label class="flex items-center gap-1">NO <input type="radio" name="renta_servicios" class="appearance-none h-3 w-3 border border-gray-800 rounded-[2px] checked:bg-gray-800 cursor-pointer"></label>
+                    </div>
+                </div>
+                <div class="w-1/3 p-2 flex flex-col justify-center items-center text-center">
+                    <span class="mb-1 leading-tight">Pertenece al régimen simple de tributación:</span>
+                    <div class="flex gap-4">
+                        <label class="flex items-center gap-1">SI <input type="radio" name="regimen_simple" class="appearance-none h-3 w-3 border border-gray-800 rounded-[2px] checked:bg-gray-800 cursor-pointer"></label>
+                        <label class="flex items-center gap-1">NO <input type="radio" name="regimen_simple" class="appearance-none h-3 w-3 border border-gray-800 rounded-[2px] checked:bg-gray-800 cursor-pointer"></label>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <!-- FIN DEL NUEVO FORMULARIO -->
+
+        <!-- Botón de Imprimir -->
+        <div class="text-center mt-6 no-print">
+            <button onclick="window.print()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded-lg shadow-md transition duration-300 ease-in-out">
+                Imprimir o Guardar como PDF
+            </button>
+        </div>
+
+    </div>
+
+</body>
+</html>
